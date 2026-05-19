@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Engineering Exam Notes (Rajib Mall)</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Mermaid.js for Diagrams -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'dark',
+            securityLevel: 'loose',
+            fontFamily: 'Inter'
+        });
+    </script>
+    <style>
+        :root {
+            --bg: #0f111a;
+            --surface: #1e2130;
+            --surface-hover: #2a2d3e;
+            --primary: #6c5ce7;
+            --primary-glow: rgba(108, 92, 231, 0.4);
+            --accent: #00cec9;
+            --text-main: #f1f2f6;
+            --text-muted: #a4b0be;
+            --border: #2f3542;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #ff7675;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            z-index: 10;
+        }
+
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background: var(--surface-hover);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 3rem;
+            scroll-behavior: smooth;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Layout inside content */
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            color: white;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        h2 { font-size: 2rem; color: var(--accent); margin: 2.5rem 0 1rem 0; }
+        h3 { font-size: 1.4rem; color: var(--primary); margin: 1.5rem 0 0.8rem 0; }
+        p { margin-bottom: 1.2rem; color: var(--text-muted); font-size: 1.05rem; }
+        ul, ol { margin: 1rem 0 1.5rem 2rem; color: var(--text-muted); }
+        li { margin-bottom: 0.5rem; }
+        strong { color: #f1f2f6; }
+
+        /* Definition Cards */
+        .def-card {
+            background: rgba(108, 92, 231, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .def-card h4 { color: white; margin-bottom: 0.5rem; font-size: 1.2rem; }
+
+        /* Highlight box */
+        .key-point {
+            background: rgba(253, 203, 110, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+        .key-point::before {
+            content: '⭐ KEY POINT';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--warning);
+            color: var(--bg);
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        /* Tables */
+        table {
+            width: 100%; border-collapse: collapse; margin: 2rem 0;
+            background: var(--surface); border-radius: 8px; overflow: hidden;
+        }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: rgba(0, 206, 201, 0.1); color: var(--accent); font-weight: 600; }
+        tr:hover { background: var(--surface-hover); }
+
+        /* Diagrams */
+        .diagram-container {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .diagram-container.html-diagram {
+            display: flex;
+            justify-content: center;
+            padding: 3rem;
+            background: #181a25;
+        }
+        .diagram-caption {
+            margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); font-style: italic;
+        }
+        
+        /* Custom HTML Window Drawing */
+        .html-window {
+            width: 400px;
+            border: 2px solid var(--text-muted);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--bg);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            font-family: monospace;
+            text-align: left;
+        }
+        .html-window-header {
+            background: var(--text-muted);
+            color: var(--bg);
+            padding: 5px 10px;
+            font-weight: bold;
+        }
+        .html-window-body {
+            display: flex;
+            height: 200px;
+        }
+        .html-window-content {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .html-window-scroll {
+            width: 20px;
+            background: #2f3542;
+            border-left: 2px solid var(--text-muted);
+        }
+        .html-window-footer {
+            background: var(--text-muted);
+            color: var(--bg);
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand">SE Exam Notes<br><span style="font-size: 0.8rem; color: #a4b0be; letter-spacing: normal;">Rajib Mall 5th Ed.</span></div>
+        <div class="nav-item active" onclick="switchTab('ui')">🖥️ Ch 9: UI Design</div>
+        <div class="nav-item" onclick="switchTab('dfd')">⚙️ Ch 6: DFD & SA-SD</div>
+        <div class="nav-item" onclick="switchTab('uml')">📦 Ch 7: OOD & UML</div>
+        <div class="nav-item" onclick="switchTab('tables')">📊 Quick Reference Tables</div>
+    </div>
+
+    <div class="main-content">
+
+        <!-- ==========================================
+             CHAPTER 9: USER INTERFACE DESIGN
+        =========================================== -->
+        <div id="ui" class="section active">
+            <h1>Chapter 9: User Interface Design</h1>
+
+            <h2>9.1 Basics of User Interface</h2>
+            <div class="def-card">
+                <h4>Definition:</h4>
+                <p>The user interface portion of a software product is responsible for all interactions with the user. Almost every software product has a user interface. Users often judge a software product based on its user interface.</p>
+            </div>
+            <ul>
+                <li>An interface that is difficult to use leads to higher user errors and dissatisfaction.</li>
+                <li>Users build a mental model of the system and expect behaviour to conform to it.</li>
+                <li>For many interactive applications, as much as 50% of total development effort is spent on UI.</li>
+            </ul>
+            <div class="key-point">
+                <p>Users become particularly irritated when a system behaves in unexpected ways — i.e., issued commands do not carry out actions according to their intuitive expectations.</p>
+            </div>
+
+            <h2>9.2 Characteristics of a Good User Interface</h2>
+            <p>A good UI should possess the following characteristics:</p>
+            <ol>
+                <li><strong>Speed of Learning:</strong> Easy to learn. Enhanced by Metaphors (shopping cart, desktop), Consistency (similar commands for similar actions), and Component-based UI.</li>
+                <li><strong>Speed of Use:</strong> Time and effort to initiate commands. Most used commands should be shortest/quickest to access.</li>
+                <li><strong>Speed of Recall:</strong> Fast recall for intermittent users. Intuitive names and symbols help.</li>
+                <li><strong>Error Prevention:</strong> Minimize scope for errors through consistency and validation.</li>
+                <li><strong>Aesthetic and Attractive:</strong> Catches user attention. Graphics-based generally beats text-based.</li>
+                <li><strong>Consistency:</strong> Allow users to generalise knowledge from one part to another.</li>
+                <li><strong>Feedback:</strong> Provide status if processing takes more than a few seconds. Prevents user panic.</li>
+                <li><strong>Support for Multiple Skill Levels:</strong> Novices need step-by-step; experts need hotkeys and macros.</li>
+                <li><strong>Error Recovery (Undo):</strong> Essential so users feel in control and not helpless.</li>
+                <li><strong>User Guidance:</strong> Help system for those unaware of features.</li>
+            </ol>
+            <div class="key-point">EXAM TIP: Pick the top 5 for a 5-mark question: Learning, Use, Error Prevention, Feedback, Consistency.</div>
+
+            <h2>9.3 Help System</h2>
+            <div class="def-card">
+                <h4>On-line Help System:</h4>
+                <p>Provides help on system operation anytime. It should be context-sensitive, tailored to experience, user-friendly, and NOT just a copy of the manual.</p>
+            </div>
+            <ul>
+                <li><strong>Guidance Messages:</strong> Prompt the user about next actions or current status.</li>
+                <li><strong>Error Messages:</strong> Should be polite, specific, and constructive (suggesting how to rectify).</li>
+            </ul>
+
+            <h2>9.4 Types of Interfaces — Mode-based vs Modeless</h2>
+            <table>
+                <tr><th>Feature</th><th>Mode-based Interface</th><th>Modeless Interface</th></tr>
+                <tr><td>Command Availability</td><td>Different commands in different modes</td><td>All commands available at all times</td></tr>
+                <tr><td>Complexity</td><td>More complex — user tracks mode</td><td>Simpler</td></tr>
+                <tr><td>Representation</td><td>State transition diagram</td><td>Single state</td></tr>
+                <tr><td>Example</td><td>vi text editor (insert/command)</td><td>Notepad, modern GUIs</td></tr>
+            </table>
+
+            <h2>9.5 GUI vs Text-based User Interface</h2>
+            <table>
+                <tr><th>Feature</th><th>Graphical User Interface (GUI)</th><th>Text-based User Interface</th></tr>
+                <tr><td>Display</td><td>Multiple windows</td><td>Single screen</td></tr>
+                <tr><td>Command Selection</td><td>Menu selection / Pointing</td><td>Type full commands</td></tr>
+                <tr><td>Learnability</td><td>Easier (visual metaphors)</td><td>Harder (memorising)</td></tr>
+                <tr><td>Speed for Experts</td><td>Slower for fast typists</td><td>Very fast</td></tr>
+                <tr><td>Development</td><td>Higher graph programming</td><td>Lower (compiler writing tools)</td></tr>
+            </table>
+
+            <h2>9.6 Types of User Interfaces</h2>
+            <ul>
+                <li><strong>Command Language-based:</strong> Fast interaction requiring minimal typing for experts. But difficult to learn and error-prone.</li>
+                <li><strong>Menu-based:</strong> Based on recognition rather than recollection. (Scrolling, Walking/Cascading, Hierarchical, Pop-up, Pull-down).</li>
+                <li><strong>Direct Manipulation:</strong> Visual models (icons). Highly intuitive, but slow for experts.</li>
+            </ul>
+
+            <h2>9.7 Component-based GUI Development</h2>
+            <p>Every interface is built from predefined components (widgets). This reduces programmer work to integration and ensures consistency.</p>
+            <p><strong>Visual Programming:</strong> Drag-and-drop style development where icons represent GUI components. Example: Visual Basic.</p>
+
+            <h2>9.8 Window System</h2>
+            <p>A window provides a virtual screen interface for independent activities.</p>
+            <div class="diagram-container html-diagram">
+                <div class="html-window">
+                    <div class="html-window-header">[Title Bar / Non-Client Area]</div>
+                    <div class="html-window-body">
+                        <div class="html-window-content">CLIENT AREA<br>(Application Space)</div>
+                        <div class="html-window-scroll"></div>
+                    </div>
+                    <div class="html-window-footer">[Status Bar / Border]</div>
+                </div>
+            </div>
+            <p class="diagram-caption" style="text-align: center;">Figure 9.3 — Window with Client and Non-Client Areas</p>
+
+            <p><strong>WMS (Window Management System):</strong> A resource manager. Divided into Window Manager (look and feel) and Window System (basic services).</p>
+            
+            <div class="diagram-container">
+                <div class="mermaid">
+                    graph TD
+                    U[USER] --> WM[Window Manager]
+                    U --> AP[Application Program]
+                    WM --> WS[Window System]
+                    AP --> WS
+                </div>
+                <div class="diagram-caption">Figure 9.4 — Window Management System Architecture</div>
+            </div>
+
+            <h2>9.10 X-Window System</h2>
+            <p>Allows portable, device-and network-independent GUIs.</p>
+            <div class="diagram-container">
+                <div class="mermaid">
+                    graph BT
+                    subgraph Server Machine
+                    S[X Server<br/>Manages Hardware]
+                    end
+                    
+                    subgraph Client Machine
+                    AP[Application]
+                    XT[Xtoolkit: Widgets & Intrinsics]
+                    XL[X Library - Xlib]
+                    AP --> XT
+                    AP --> XL
+                    XT --> XL
+                    end
+
+                    XL -- X Protocol (Network) --> S
+                </div>
+                <div class="diagram-caption">Figure 9.6 — Architecture of the X System</div>
+            </div>
+
+            <h2>9.11 UI Design Methodology (Frank Ludolph)</h2>
+            <ol>
+                <li>Examine the Use Case Model (tasks users perform).</li>
+                <li>Task and Object Modelling (structure of tasks).</li>
+                <li>Metaphor Selection (e.g. Shopping Cart, Desktop).</li>
+                <li>Interaction Design and Rough Layout.</li>
+                <li>Detailed Presentation and Graphics Design.</li>
+                <li>GUI Construction (Modal vs non-modal dialogs).</li>
+                <li>Usability Evaluation (Nielsen's Checklist).</li>
+            </ol>
+            
+            <div class="key-point">
+                <strong>Implications of Human Cognition:</strong>
+                <p>Limited memory (7±2 items). Provide frequent <strong>task closures</strong> to give user relief. Prioritize recognition over recall.</p>
+            </div>
+        </div>
+
+
+        <!-- ==========================================
+             CHAPTER 6: DFD & SA-SD
+        =========================================== -->
+        <div id="dfd" class="section">
+            <h1>Chapter 6: Function-Oriented Design (SA/SD & DFD)</h1>
+
+            <h2>6.1 & 6.2 SA/SD METHODOLOGY</h2>
+            <div class="def-card">
+                <h4>Function-Oriented Design:</h4>
+                <p>Views system as a black box. Successively decomposes high-level functions via Top-Down decomposition.</p>
+            </div>
+            <p><strong>SA (Structured Analysis):</strong> Transforms SRS into a DFD (What system does).<br>
+            <strong>SD (Structured Design):</strong> Transforms DFD into a Structure Chart (How it's structured).</p>
+            
+            <div class="diagram-container">
+                <div class="mermaid">
+                    flowchart LR
+                    SRS[SRS Document] -- SA --> DFD[DFD Model]
+                    DFD -- SD --> SC[Structure Chart]
+                </div>
+                <div class="diagram-caption">Figure 6.1 — SA/SD Methodology</div>
+            </div>
+
+            <h2>6.4 & 6.5 Data Flow Diagrams (DFDs)</h2>
+            <p>DFD is a hierarchical bubble chart displaying processing activities and data flow. It absolutely <strong>DOES NOT verify control flow, algorithmic logic or loops.</strong></p>
+
+            <h3>DFD Symbols</h3>
+            <table>
+                <tr><th>Symbol</th><th>Name</th><th>Description</th></tr>
+                <tr><td>Circle</td><td>Function / Bubble</td><td>Annotated with a Verb (except context level).</td></tr>
+                <tr><td>Rectangle</td><td>External Entity</td><td>Source/destination of info.</td></tr>
+                <tr><td>Parallel Lines</td><td>Data Store</td><td>Logical or physical file/database.</td></tr>
+                <tr><td>Arrow</td><td>Data Flow</td><td>Movement of data.</td></tr>
+            </table>
+
+            <div class="key-point">
+                <p><strong>Synchronous:</strong> Bubbles directly connected by flow. <strong>Asynchronous:</strong> Connected via Data Store.</p>
+                <p><strong>Data Dictionary:</strong> Single repository listing all data items across all levels.</p>
+            </div>
+
+            <h2>6.7 Developing the DFD Model</h2>
+            <ul>
+                <li><strong>Level 0 (Context):</strong> Only ONE bubble (Noun). Shows all external boundaries.</li>
+                <li><strong>Level 1:</strong> 3-7 bubbles (Verbs). External entities removed/hidden.</li>
+                <li><strong>Balancing:</strong> Data flowing into/out of a bubble must exactly match the inflows/outflows of its next-level decomposition.</li>
+            </ul>
+
+            <h2>6.8 DFD Examples</h2>
+            
+            <h3>Example 6.1: RMS Software</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+                    flowchart LR
+                    U[User] -- 3 integers --> B((RMS Calculating Software))
+                    B -- rms-result --> U
+                </div>
+                <div class="diagram-caption">Level 0: Context Diagram for RMS</div>
+            </div>
+            <div class="diagram-container">
+                <div class="mermaid">
+                    flowchart LR
+                    U[User] -- data-items --> P1((0.1 Accept Input))
+                    P1 -- data-items --> P2((0.2 Validate Numbers))
+                    P2 -- valid-data --> P3((0.3 Calculate RMS))
+                    P3 -- rms-result --> U
+                </div>
+                <div class="diagram-caption">Level 1 DFD for RMS Software</div>
+            </div>
+
+            <h3>Example 6.3: Supermarket Prize Scheme</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+                    flowchart TD
+                    C[Customer] -- reg-data --> P1((0.1 Register Customer))
+                    P1 -- CN + Address --> C
+                    
+                    P1 -- customer-data --> D1[(Customer DB)]
+                    
+                    CL[Clerk] -- sales-details --> P2((0.2 Register Sales))
+                    P2 --> D2[(Sales DB)]
+                    
+                    M[Manager] -- gen-winner-cmd --> P3((0.3 Generate Winner List))
+                    P3 -- winner-list --> M
+                </div>
+                <div class="diagram-caption">Level 1 DFD for Supermarket Prize</div>
+            </div>
+
+            <h2>6.10 Structure Chart</h2>
+            <p>Transforms DFD to module architecture. Uses <strong>Transform Analysis</strong> (central processing transform surrounded by afferent/input and efferent/output branches) and <strong>Transaction Analysis</strong> (dispatcher handles different types).</p>
+
+        </div>
+
+        <!-- ==========================================
+             CHAPTER 7: OOD & UML
+        =========================================== -->
+        <div id="uml" class="section">
+            <h1>Chapter 7: Object Modelling Using UML</h1>
+
+            <h2>7.1 OOP Concepts</h2>
+            <ul>
+                <li><strong>Class & Object:</strong> Class is ADT template, Object is the instance.</li>
+                <li><strong>Abstraction:</strong> Hiding irrelevant details.</li>
+                <li><strong>Encapsulation:</strong> Data hidden inside methods; weak coupling.</li>
+                <li><strong>Polymorphism:</strong> Static (compile-time overloading) and Dynamic (run-time overriding).</li>
+                <li><strong>Inheritance:</strong> Superclass generic logic reused in subclass.</li>
+            </ul>
+
+            <h2>7.2 Class Relationships</h2>
+            <table>
+                <tr><th>Type</th><th>Meaning</th><th>UML Symbol</th></tr>
+                <tr><td>Association</td><td>Connected/Collaborate</td><td>Solid line</td></tr>
+                <tr><td>Aggregation</td><td>Weak "has-a"</td><td>Empty Diamond ◇</td></tr>
+                <tr><td>Composition</td><td>Strong "has-a"</td><td>Filled Diamond ◆</td></tr>
+                <tr><td>Inheritance</td><td>"is-a"</td><td>Empty Arrow ▷</td></tr>
+            </table>
+
+            <h2>7.4 UML Views</h2>
+            <ol>
+                <li><strong>Users' View (Central):</strong> Use Case Diagram.</li>
+                <li><strong>Structural View:</strong> Static - Class & Object Diagram.</li>
+                <li><strong>Behavioural View:</strong> Dynamic - Sequence, Activity, State, Collaboration.</li>
+                <li><strong>Implementation View:</strong> Component Diagram.</li>
+                <li><strong>Environmental View:</strong> Deployment Diagram.</li>
+            </ol>
+
+            <h2>7.5 Use Case Diagram</h2>
+            <p>Details structural functionality of system from actor perspective. Contains main workflows and Scenarios.</p>
+            <div class="diagram-container">
+                <div class="mermaid">
+                    flowchart LR
+                    Member([Member])
+                    Librarian([Librarian])
+                    
+                    subgraph Library System
+                        direction TB
+                        UC1((return-book))
+                        UC2((issue-book))
+                        UC3((check-reservation))
+                    end
+                    
+                    Member --- UC1
+                    Member --- UC2
+                    Librarian --- UC2
+                    UC2 -. "«include»" .-> UC3
+                </div>
+                <div class="diagram-caption">Use Case Diagram Example (Library)</div>
+            </div>
+
+            <h2>7.6 Class Diagram</h2>
+            <div class="diagram-container html-diagram">
+                <div class="html-window" style="text-align: center; font-family: 'Inter', sans-serif;">
+                    <div style="background:var(--primary); color:white; padding:10px; font-weight:bold;">LibraryMember</div>
+                    <div style="padding:10px; border-bottom:1px solid #333; background:var(--bg);">
+                        - memberName: String<br>- membershipNo: Integer
+                    </div>
+                    <div style="padding:10px; background:var(--bg);">
+                        + issueBook(in name): Boolean<br>+ returnBook()
+                    </div>
+                </div>
+            </div>
+            <div class="diagram-container">
+                <div class="mermaid">
+                    classDiagram
+                    LibraryMember <|-- Faculty
+                    LibraryMember <|-- Student
+                    LibraryMember "1" o-- "0..*" Book : Borrows
+                </div>
+                <div class="diagram-caption">Class Diagram - Inheritance & Aggregation</div>
+            </div>
+
+            <h2>7.7 Interaction Diagrams</h2>
+            <p><strong>Sequence Diagram:</strong> Flow of time downwards via Lifelines and Activation symbols.</p>
+            <div class="diagram-container">
+                <div class="mermaid">
+                    sequenceDiagram
+                    actor Librarian
+                    participant MemberUI
+                    participant LibraryMember
+                    participant BookRegister
+                    
+                    Librarian->>MemberUI: renewBook()
+                    MemberUI->>LibraryMember: getMemberDetails
+                    LibraryMember-->>MemberUI: validStatus
+                    MemberUI->>BookRegister: checkReservation
+                    BookRegister-->>MemberUI: reserveStatus
+                    MemberUI-->>Librarian: confirmation
+                </div>
+                <div class="diagram-caption">Figure 7.30 — Sequence Diagram (Renew Book)</div>
+            </div>
+
+            <h2>7.8 Activity Diagram</h2>
+            <p>Similar to flow charts but handles parallel processes with Forks and Joins.</p>
+            <div class="diagram-container">
+                <div class="mermaid">
+                    stateDiagram-v2
+                    state fork_state <<fork>>
+                    state join_state <<join>>
+
+                    [*] --> ReceiveFees
+                    ReceiveFees --> fork_state
+                    fork_state --> AllotRoom : Hostel Office
+                    fork_state --> MedicalCheckup : Hospital
+                    fork_state --> CheckRecord : Academic
+                    AllotRoom --> join_state
+                    MedicalCheckup --> join_state
+                    CheckRecord --> join_state
+                    join_state --> IssueIDCard
+                    IssueIDCard --> [*]
+                </div>
+                <div class="diagram-caption">Figure 7.32 — Activity Diagram (Student Admission)</div>
+            </div>
+
+            <h2>7.9 State Chart Diagram</h2>
+            <p>Object state changes via events and guards across its lifecycle. Fixes FSM state explosion with composite states.</p>
+            <div class="diagram-container">
+                <div class="mermaid">
+                    stateDiagram-v2
+                    [*] --> NewOrder
+                    NewOrder --> AcceptedOrder : [creditOK] order-accepted
+                    NewOrder --> RejectedOrder : [!creditOK] 
+                    AcceptedOrder --> FulfilledOrder : [inStock] dispatched
+                    AcceptedOrder --> PendingOrder : [!inStock]
+                    RejectedOrder --> [*]
+                    FulfilledOrder --> [*]
+                </div>
+                <div class="diagram-caption">Figure 7.33 — State Chart Diagram (Order)</div>
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             TABLES SECTION
+        =========================================== -->
+        <div id="tables" class="section">
+            <h1>Quick Reference Tables</h1>
+            
+            <h2>Table 1: Association vs Aggregation vs Composition</h2>
+            <table>
+                <tr><th>Feature</th><th>Association</th><th>Aggregation</th><th>Composition</th></tr>
+                <tr><td>Meaning</td><td>Knows/Uses</td><td>Whole-Part (Independent)</td><td>Whole-Part (Dependent)</td></tr>
+                <tr><td>Symbol</td><td>Line</td><td>Empty Diamond</td><td>Filled Diamond</td></tr>
+                <tr><td>Example</td><td>Student uses Book</td><td>Document has Paragraphs</td><td>Order has Items</td></tr>
+            </table>
+
+            <h2>Table 2: SA vs SD</h2>
+            <table>
+                <tr><th>Feature</th><th>Structured Analysis</th><th>Structured Design</th></tr>
+                <tr><td>Input/Output</td><td>SRS → DFD Model</td><td>DFD → Structure Chart</td></tr>
+                <tr><td>Focus</td><td>WHAT the system does</td><td>HOW it is structured</td></tr>
+            </table>
+
+            <h2>Table 3: DFD Levels Summary</h2>
+            <table>
+                <tr><th>Level</th><th>Bubbles</th><th>Content</th></tr>
+                <tr><td>Level 0</td><td>Exactly 1</td><td>Entire system as one noun. All external entities.</td></tr>
+                <tr><td>Level 1</td><td>3–7</td><td>Decomposed major functions (verbs). No external entities.</td></tr>
+                <tr><td>Level N</td><td>3–7 per parent</td><td>Further decomposition logic.</td></tr>
+            </table>
+            
+            <h2>Table 4: Mode-based vs Modeless</h2>
+            <table>
+                <tr><th>Feature</th><th>Mode-based</th><th>Modeless</th></tr>
+                <tr><td>Command Availability</td><td>Restricted per mode</td><td>Always available</td></tr>
+                <tr><td>Tracking</td><td>User must track state</td><td>Simpler, transparent</td></tr>
+                <tr><td>Example</td><td>vi text editor</td><td>Web browsers, Notepad</td></tr>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+            window.dispatchEvent(new Event('resize')); 
+        }
+    </script>
+</body>
+</html>
