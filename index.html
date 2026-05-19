@@ -1,679 +1,1327 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Software Engineering Exam Notes (Rajib Mall)</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
-    <!-- Mermaid.js for Diagrams -->
-    <script type="module">
-        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-        mermaid.initialize({ 
-            startOnLoad: true, 
-            theme: 'dark',
-            securityLevel: 'loose',
-            fontFamily: 'Inter'
-        });
-    </script>
-    <style>
-        :root {
-            --bg: #0f111a;
-            --surface: #1e2130;
-            --surface-hover: #2a2d3e;
-            --primary: #6c5ce7;
-            --primary-glow: rgba(108, 92, 231, 0.4);
-            --accent: #00cec9;
-            --text-main: #f1f2f6;
-            --text-muted: #a4b0be;
-            --border: #2f3542;
-            --success: #00b894;
-            --warning: #fdcb6e;
-            --danger: #ff7675;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrepreneurship & Industry — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: #2a2f45;
+    --accent1: #f4a953;
+    --accent2: #6c8fff;
+    --accent3: #5ecfb1;
+    --accent4: #e06b8b;
+    --text: #e8eaf2;
+    --text-muted: #7a839e;
+    --text-dim: #4a5270;
+    --unit1: #f4a953;
+    --unit2: #6c8fff;
+    --unit3: #5ecfb1;
+    --unit4: #e06b8b;
+    --unit5: #b56fff;
+  }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            line-height: 1.6;
-            display: flex;
-            height: 100vh;
-            overflow: hidden;
-        }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-        /* Sidebar */
-        .sidebar {
-            width: 320px;
-            background: var(--surface);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            padding: 2rem 1rem;
-            z-index: 10;
-        }
+  /* ─── ANIMATED BG ─── */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: .25;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bg-glow {
+    position: fixed;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .07;
+    pointer-events: none;
+    z-index: 0;
+    transition: all 4s ease;
+  }
+  .bg-glow-1 { background: var(--accent2); top: -200px; left: -100px; }
+  .bg-glow-2 { background: var(--accent1); bottom: -200px; right: -100px; }
 
-        .brand {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-            margin-bottom: 2rem;
-            text-align: center;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+  /* ─── LAYOUT ─── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    z-index: 100;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    transform: translateX(0);
+    transition: transform .3s ease;
+  }
+  .sidebar-header {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0;
+    background: var(--surface);
+    z-index: 10;
+  }
+  .sidebar-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .sidebar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--text);
+    margin-top: 4px;
+  }
 
-        .nav-item {
-            padding: 1rem;
-            margin: 0.5rem 0;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+  .unit-nav {
+    padding: 16px 0;
+  }
+  .unit-nav-item {
+    padding: 10px 24px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500;
+    color: var(--text-muted);
+    border-left: 3px solid transparent;
+    transition: all .2s;
+  }
+  .unit-nav-item:hover { color: var(--text); background: var(--surface2); }
+  .unit-nav-item.active { color: var(--text); border-left-color: currentColor; background: var(--surface2); }
+  .unit-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .unit-nav-item[data-unit="1"] .unit-dot { background: var(--unit1); }
+  .unit-nav-item[data-unit="1"].active { color: var(--unit1); }
+  .unit-nav-item[data-unit="2"] .unit-dot { background: var(--unit2); }
+  .unit-nav-item[data-unit="2"].active { color: var(--unit2); }
+  .unit-nav-item[data-unit="3"] .unit-dot { background: var(--unit3); }
+  .unit-nav-item[data-unit="3"].active { color: var(--unit3); }
+  .unit-nav-item[data-unit="4"] .unit-dot { background: var(--unit4); }
+  .unit-nav-item[data-unit="4"].active { color: var(--unit4); }
+  .unit-nav-item[data-unit="5"] .unit-dot { background: var(--unit5); }
+  .unit-nav-item[data-unit="5"].active { color: var(--unit5); }
 
-        .nav-item:hover {
-            background: var(--surface-hover);
-            color: white;
-            transform: translateX(5px);
-        }
+  .topic-nav {
+    display: none;
+    padding-bottom: 8px;
+  }
+  .topic-nav.open { display: block; }
+  .topic-link {
+    display: block;
+    padding: 7px 24px 7px 46px;
+    font-size: 12px;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: color .2s;
+  }
+  .topic-link:hover { color: var(--text-muted); }
 
-        .nav-item.active {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 15px var(--primary-glow);
-        }
+  .main {
+    margin-left: 260px;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+  }
 
-        /* Main Content Area */
-        .main-content {
-            flex: 1;
-            overflow-y: auto;
-            padding: 3rem;
-            scroll-behavior: smooth;
-        }
+  /* ─── HERO ─── */
+  .hero {
+    padding: 80px 64px 60px;
+    max-width: 900px;
+  }
+  .hero-tag {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--text-muted);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    color: var(--text);
+  }
+  .hero h1 span { color: var(--accent1); font-style: italic; }
+  .hero p {
+    margin-top: 20px;
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 580px;
+  }
 
-        .section {
-            display: none;
-            animation: fadeIn 0.5s ease;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
+  .unit-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    padding: 0 64px;
+    margin-bottom: 80px;
+    max-width: 1000px;
+  }
+  .unit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .unit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 12px 12px 0 0;
+  }
+  .unit-card[data-unit="1"]::before { background: var(--unit1); }
+  .unit-card[data-unit="2"]::before { background: var(--unit2); }
+  .unit-card[data-unit="3"]::before { background: var(--unit3); }
+  .unit-card[data-unit="4"]::before { background: var(--unit4); }
+  .unit-card[data-unit="5"]::before { background: var(--unit5); }
+  .unit-card:hover { border-color: #3a4060; transform: translateY(-2px); }
+  .unit-card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  .unit-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .unit-card-count {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
 
-        .section.active {
-            display: block;
-        }
+  /* ─── CONTENT SECTIONS ─── */
+  .unit-section {
+    padding: 40px 64px 80px;
+    max-width: 1000px;
+    display: none;
+  }
+  .unit-section.visible { display: block; animation: fadeIn .4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+  .unit-header {
+    display: flex; align-items: flex-start; gap: 20px;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .unit-badge {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px; font-weight: 500;
+    flex-shrink: 0;
+    color: var(--bg);
+  }
+  .unit-section[data-unit="1"] .unit-badge { background: var(--unit1); }
+  .unit-section[data-unit="2"] .unit-badge { background: var(--unit2); }
+  .unit-section[data-unit="3"] .unit-badge { background: var(--unit3); }
+  .unit-section[data-unit="4"] .unit-badge { background: var(--unit4); }
+  .unit-section[data-unit="5"] .unit-badge { background: var(--unit5); }
+  .unit-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .unit-header-text p {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
 
-        /* Typography & Layout inside content */
-        h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.8rem;
-            margin-bottom: 0.5rem;
-            color: white;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 1rem;
-        }
+  /* ─── TOPIC CARD ─── */
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .topic-header {
+    padding: 22px 28px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    user-select: none;
+    transition: background .2s;
+  }
+  .topic-header:hover { background: var(--surface2); }
+  .topic-header-left { display: flex; align-items: center; gap: 14px; }
+  .topic-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    background: var(--surface2);
+    flex-shrink: 0;
+  }
+  .topic-header h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .topic-header .chevron {
+    color: var(--text-dim);
+    font-size: 12px;
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .topic-card.open .chevron { transform: rotate(180deg); }
+  .topic-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 28px;
+  }
+  .topic-card.open .topic-body { display: block; animation: fadeIn .3s ease; }
 
-        h2 { font-size: 2rem; color: var(--accent); margin: 2.5rem 0 1rem 0; }
-        h3 { font-size: 1.4rem; color: var(--primary); margin: 1.5rem 0 0.8rem 0; }
-        p { margin-bottom: 1.2rem; color: var(--text-muted); font-size: 1.05rem; }
-        ul, ol { margin: 1rem 0 1.5rem 2rem; color: var(--text-muted); }
-        li { margin-bottom: 0.5rem; }
-        strong { color: #f1f2f6; }
+  /* ─── CONCEPT BLOCK ─── */
+  .concept-block {
+    margin-bottom: 24px;
+  }
+  .concept-block h4 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .concept-block h4::before {
+    content: '';
+    width: 3px; height: 12px;
+    border-radius: 2px;
+    background: currentColor;
+  }
 
-        /* Definition Cards */
-        .def-card {
-            background: rgba(108, 92, 231, 0.1);
-            border-left: 4px solid var(--primary);
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 0 8px 8px 0;
-        }
-        .def-card h4 { color: white; margin-bottom: 0.5rem; font-size: 1.2rem; }
+  .definition-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .definition-box strong { color: var(--accent1); }
 
-        /* Highlight box */
-        .key-point {
-            background: rgba(253, 203, 110, 0.1);
-            border: 1px solid var(--warning);
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin: 2rem 0;
-            position: relative;
-        }
-        .key-point::before {
-            content: '⭐ KEY POINT';
-            position: absolute;
-            top: -12px;
-            left: 20px;
-            background: var(--warning);
-            color: var(--bg);
-            padding: 2px 10px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 800;
-        }
+  /* ─── REAL-LIFE EXAMPLE BOX ─── */
+  .example-box {
+    background: linear-gradient(135deg, rgba(244,169,83,.08) 0%, rgba(244,169,83,.03) 100%);
+    border: 1px solid rgba(244,169,83,.25);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .example-box::before {
+    content: '💡 Real-Life Example';
+    display: block;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent1);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 8px;
+  }
+  .example-box p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .example-box strong { color: var(--text); }
 
-        /* Tables */
-        table {
-            width: 100%; border-collapse: collapse; margin: 2rem 0;
-            background: var(--surface); border-radius: 8px; overflow: hidden;
-        }
-        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border); }
-        th { background: rgba(0, 206, 201, 0.1); color: var(--accent); font-weight: 600; }
-        tr:hover { background: var(--surface-hover); }
+  /* ─── KEY POINTS ─── */
+  .key-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .key-point {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .key-point strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 4px; }
 
-        /* Diagrams */
-        .diagram-container {
-            background: var(--surface);
-            padding: 2rem;
-            border-radius: 12px;
-            margin: 2rem 0;
-            text-align: center;
-            border: 1px solid var(--border);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            transition: transform 0.3s;
-        }
-        .diagram-container.html-diagram {
-            display: flex;
-            justify-content: center;
-            padding: 3rem;
-            background: #181a25;
-        }
-        .diagram-caption {
-            margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); font-style: italic;
-        }
-        
-        /* Custom HTML Window Drawing */
-        .html-window {
-            width: 400px;
-            border: 2px solid var(--text-muted);
-            border-radius: 8px;
-            overflow: hidden;
-            background: var(--bg);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            font-family: monospace;
-            text-align: left;
-        }
-        .html-window-header {
-            background: var(--text-muted);
-            color: var(--bg);
-            padding: 5px 10px;
-            font-weight: bold;
-        }
-        .html-window-body {
-            display: flex;
-            height: 200px;
-        }
-        .html-window-content {
-            flex: 1;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-weight: bold;
-        }
-        .html-window-scroll {
-            width: 20px;
-            background: #2f3542;
-            border-left: 2px solid var(--text-muted);
-        }
-        .html-window-footer {
-            background: var(--text-muted);
-            color: var(--bg);
-            padding: 5px 10px;
-            font-size: 0.8rem;
-        }
-    </style>
+  /* ─── COMPARE TABLE ─── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .compare-table th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: var(--surface2); }
+
+  /* ─── BADGE TAGS ─── */
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; margin: 2px; }
+  .tag-orange { background: rgba(244,169,83,.15); color: var(--accent1); }
+  .tag-blue { background: rgba(108,143,255,.15); color: var(--accent2); }
+  .tag-green { background: rgba(94,207,177,.15); color: var(--accent3); }
+  .tag-pink { background: rgba(224,107,139,.15); color: var(--accent4); }
+  .tag-purple { background: rgba(181,111,255,.15); color: var(--unit5); }
+
+  /* ─── FLOW ─── */
+  .flow-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+    align-items: center;
+  }
+  .flow-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .flow-step .num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--accent2);
+    color: var(--bg);
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .flow-arrow { color: var(--text-dim); font-size: 16px; }
+
+  /* ─── MATRIX ─── */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 12px 0;
+  }
+  .matrix-cell {
+    padding: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .matrix-cell.q1 { background: rgba(224,107,139,.12); }
+  .matrix-cell.q2 { background: rgba(94,207,177,.12); }
+  .matrix-cell.q3 { background: rgba(108,143,255,.12); }
+  .matrix-cell.q4 { background: rgba(244,169,83,.12); }
+  .matrix-cell .q-label { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .matrix-cell.q1 .q-label { color: var(--accent4); }
+  .matrix-cell.q2 .q-label { color: var(--accent3); }
+  .matrix-cell.q3 .q-label { color: var(--accent2); }
+  .matrix-cell.q4 .q-label { color: var(--accent1); }
+  .matrix-cell p { color: var(--text-muted); }
+  .matrix-cell small { color: var(--text-dim); font-size: 12px; display: block; margin-top: 4px; }
+  .matrix-axis-y { text-align: center; font-size: 10px; color: var(--text-dim); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+  .matrix-axis-x { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-dim); letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ─── MOBILE ─── */
+  .menu-btn {
+    display: none;
+    position: fixed; top: 16px; left: 16px;
+    z-index: 200;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .menu-btn { display: block; }
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .hero, .unit-section, .unit-cards { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 60px; }
+    .unit-cards { grid-template-columns: 1fr 1fr; }
+    .key-points { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
 
-    <div class="sidebar">
-        <div class="brand">SE Exam Notes<br><span style="font-size: 0.8rem; color: #a4b0be; letter-spacing: normal;">Rajib Mall 5th Ed.</span></div>
-        <div class="nav-item active" onclick="switchTab('ui')">🖥️ Ch 9: UI Design</div>
-        <div class="nav-item" onclick="switchTab('dfd')">⚙️ Ch 6: DFD & SA-SD</div>
-        <div class="nav-item" onclick="switchTab('uml')">📦 Ch 7: OOD & UML</div>
-        <div class="nav-item" onclick="switchTab('tables')">📊 Quick Reference Tables</div>
+<button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- ──────────────────── SIDEBAR ──────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">E &amp; I</div>
+    <div class="sidebar-title">Entrepreneurship &amp; Industry</div>
+  </div>
+  <nav class="unit-nav">
+    <div class="unit-nav-item" data-unit="1" onclick="showUnit(1, this)">
+      <span class="unit-dot"></span> Unit 1 · Indian Industrial Env.
+    </div>
+    <div class="unit-nav-item" data-unit="2" onclick="showUnit(2, this)">
+      <span class="unit-dot"></span> Unit 2 · Entrepreneur Traits
+    </div>
+    <div class="unit-nav-item" data-unit="3" onclick="showUnit(3, this)">
+      <span class="unit-dot"></span> Unit 3 · Project Formulation
+    </div>
+    <div class="unit-nav-item" data-unit="4" onclick="showUnit(4, this)">
+      <span class="unit-dot"></span> Unit 4 · Behaviour &amp; Leadership
+    </div>
+    <div class="unit-nav-item" data-unit="5" onclick="showUnit(5, this)">
+      <span class="unit-dot"></span> Unit 5 · Enterprise Types &amp; Finance
+    </div>
+  </nav>
+</aside>
+
+<!-- ──────────────────── MAIN ──────────────────── -->
+<main class="main">
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <div class="hero-tag">Study Guide · 5 Units</div>
+      <h1>Master <span>Entrepreneurship</span> &amp; Industry</h1>
+      <p>A visual, example-driven guide to all five units. Click any unit below to dive in — every concept comes with a real-world example to make it stick.</p>
+    </div>
+    <div class="unit-cards">
+      <div class="unit-card" data-unit="1" onclick="showUnit(1)">
+        <div class="unit-card-num">Unit 01</div>
+        <div class="unit-card-title">Indian Industrial Environment</div>
+        <div class="unit-card-count">Challenges · Opportunities · SSI · Enterprise Forms</div>
+      </div>
+      <div class="unit-card" data-unit="2" onclick="showUnit(2)">
+        <div class="unit-card-num">Unit 02</div>
+        <div class="unit-card-title">Entrepreneurial Traits &amp; Behavior</div>
+        <div class="unit-card-count">Curiosity · Risk · Persistence · Personality Models</div>
+      </div>
+      <div class="unit-card" data-unit="3" onclick="showUnit(3)">
+        <div class="unit-card-num">Unit 03</div>
+        <div class="unit-card-title">Project Formulation</div>
+        <div class="unit-card-count">Market Analysis · Financial Analysis · Project Financing</div>
+      </div>
+      <div class="unit-card" data-unit="4" onclick="showUnit(4)">
+        <div class="unit-card-num">Unit 04</div>
+        <div class="unit-card-title">Behaviour, Leadership &amp; Time</div>
+        <div class="unit-card-count">Personality · Leadership Theories · Eisenhower Matrix</div>
+      </div>
+      <div class="unit-card" data-unit="5" onclick="showUnit(5)">
+        <div class="unit-card-num">Unit 05</div>
+        <div class="unit-card-title">Enterprise Types &amp; Finance</div>
+        <div class="unit-card-count">MSME · Capital Structure · Sources of Finance</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ UNIT 1 ══════════════ -->
+  <section class="unit-section" id="unit-1" data-unit="1">
+    <div class="unit-header">
+      <div class="unit-badge">U1</div>
+      <div class="unit-header-text">
+        <h2>Indian Industrial Environment</h2>
+        <p>Understanding the landscape — the obstacles Indian industries face and the massive opportunities available to those who navigate them well.</p>
+      </div>
     </div>
 
-    <div class="main-content">
-
-        <!-- ==========================================
-             CHAPTER 9: USER INTERFACE DESIGN
-        =========================================== -->
-        <div id="ui" class="section active">
-            <h1>Chapter 9: User Interface Design</h1>
-
-            <h2>9.1 Basics of User Interface</h2>
-            <div class="def-card">
-                <h4>Definition:</h4>
-                <p>The user interface portion of a software product is responsible for all interactions with the user. Almost every software product has a user interface. Users often judge a software product based on its user interface.</p>
-            </div>
-            <ul>
-                <li>An interface that is difficult to use leads to higher user errors and dissatisfaction.</li>
-                <li>Users build a mental model of the system and expect behaviour to conform to it.</li>
-                <li>For many interactive applications, as much as 50% of total development effort is spent on UI.</li>
-            </ul>
-            <div class="key-point">
-                <p>Users become particularly irritated when a system behaves in unexpected ways — i.e., issued commands do not carry out actions according to their intuitive expectations.</p>
-            </div>
-
-            <h2>9.2 Characteristics of a Good User Interface</h2>
-            <p>A good UI should possess the following characteristics:</p>
-            <ol>
-                <li><strong>Speed of Learning:</strong> Easy to learn. Enhanced by Metaphors (shopping cart, desktop), Consistency (similar commands for similar actions), and Component-based UI.</li>
-                <li><strong>Speed of Use:</strong> Time and effort to initiate commands. Most used commands should be shortest/quickest to access.</li>
-                <li><strong>Speed of Recall:</strong> Fast recall for intermittent users. Intuitive names and symbols help.</li>
-                <li><strong>Error Prevention:</strong> Minimize scope for errors through consistency and validation.</li>
-                <li><strong>Aesthetic and Attractive:</strong> Catches user attention. Graphics-based generally beats text-based.</li>
-                <li><strong>Consistency:</strong> Allow users to generalise knowledge from one part to another.</li>
-                <li><strong>Feedback:</strong> Provide status if processing takes more than a few seconds. Prevents user panic.</li>
-                <li><strong>Support for Multiple Skill Levels:</strong> Novices need step-by-step; experts need hotkeys and macros.</li>
-                <li><strong>Error Recovery (Undo):</strong> Essential so users feel in control and not helpless.</li>
-                <li><strong>User Guidance:</strong> Help system for those unaware of features.</li>
-            </ol>
-            <div class="key-point">EXAM TIP: Pick the top 5 for a 5-mark question: Learning, Use, Error Prevention, Feedback, Consistency.</div>
-
-            <h2>9.3 Help System</h2>
-            <div class="def-card">
-                <h4>On-line Help System:</h4>
-                <p>Provides help on system operation anytime. It should be context-sensitive, tailored to experience, user-friendly, and NOT just a copy of the manual.</p>
-            </div>
-            <ul>
-                <li><strong>Guidance Messages:</strong> Prompt the user about next actions or current status.</li>
-                <li><strong>Error Messages:</strong> Should be polite, specific, and constructive (suggesting how to rectify).</li>
-            </ul>
-
-            <h2>9.4 Types of Interfaces — Mode-based vs Modeless</h2>
-            <table>
-                <tr><th>Feature</th><th>Mode-based Interface</th><th>Modeless Interface</th></tr>
-                <tr><td>Command Availability</td><td>Different commands in different modes</td><td>All commands available at all times</td></tr>
-                <tr><td>Complexity</td><td>More complex — user tracks mode</td><td>Simpler</td></tr>
-                <tr><td>Representation</td><td>State transition diagram</td><td>Single state</td></tr>
-                <tr><td>Example</td><td>vi text editor (insert/command)</td><td>Notepad, modern GUIs</td></tr>
-            </table>
-
-            <h2>9.5 GUI vs Text-based User Interface</h2>
-            <table>
-                <tr><th>Feature</th><th>Graphical User Interface (GUI)</th><th>Text-based User Interface</th></tr>
-                <tr><td>Display</td><td>Multiple windows</td><td>Single screen</td></tr>
-                <tr><td>Command Selection</td><td>Menu selection / Pointing</td><td>Type full commands</td></tr>
-                <tr><td>Learnability</td><td>Easier (visual metaphors)</td><td>Harder (memorising)</td></tr>
-                <tr><td>Speed for Experts</td><td>Slower for fast typists</td><td>Very fast</td></tr>
-                <tr><td>Development</td><td>Higher graph programming</td><td>Lower (compiler writing tools)</td></tr>
-            </table>
-
-            <h2>9.6 Types of User Interfaces</h2>
-            <ul>
-                <li><strong>Command Language-based:</strong> Fast interaction requiring minimal typing for experts. But difficult to learn and error-prone.</li>
-                <li><strong>Menu-based:</strong> Based on recognition rather than recollection. (Scrolling, Walking/Cascading, Hierarchical, Pop-up, Pull-down).</li>
-                <li><strong>Direct Manipulation:</strong> Visual models (icons). Highly intuitive, but slow for experts.</li>
-            </ul>
-
-            <h2>9.7 Component-based GUI Development</h2>
-            <p>Every interface is built from predefined components (widgets). This reduces programmer work to integration and ensures consistency.</p>
-            <p><strong>Visual Programming:</strong> Drag-and-drop style development where icons represent GUI components. Example: Visual Basic.</p>
-
-            <h2>9.8 Window System</h2>
-            <p>A window provides a virtual screen interface for independent activities.</p>
-            <div class="diagram-container html-diagram">
-                <div class="html-window">
-                    <div class="html-window-header">[Title Bar / Non-Client Area]</div>
-                    <div class="html-window-body">
-                        <div class="html-window-content">CLIENT AREA<br>(Application Space)</div>
-                        <div class="html-window-scroll"></div>
-                    </div>
-                    <div class="html-window-footer">[Status Bar / Border]</div>
-                </div>
-            </div>
-            <p class="diagram-caption" style="text-align: center;">Figure 9.3 — Window with Client and Non-Client Areas</p>
-
-            <p><strong>WMS (Window Management System):</strong> A resource manager. Divided into Window Manager (look and feel) and Window System (basic services).</p>
-            
-            <div class="diagram-container">
-                <div class="mermaid">
-                    graph TD
-                    U[USER] --> WM[Window Manager]
-                    U --> AP[Application Program]
-                    WM --> WS[Window System]
-                    AP --> WS
-                </div>
-                <div class="diagram-caption">Figure 9.4 — Window Management System Architecture</div>
-            </div>
-
-            <h2>9.10 X-Window System</h2>
-            <p>Allows portable, device-and network-independent GUIs.</p>
-            <div class="diagram-container">
-                <div class="mermaid">
-                    graph BT
-                    subgraph Server Machine
-                    S[X Server<br/>Manages Hardware]
-                    end
-                    
-                    subgraph Client Machine
-                    AP[Application]
-                    XT[Xtoolkit: Widgets & Intrinsics]
-                    XL[X Library - Xlib]
-                    AP --> XT
-                    AP --> XL
-                    XT --> XL
-                    end
-
-                    XL -- X Protocol (Network) --> S
-                </div>
-                <div class="diagram-caption">Figure 9.6 — Architecture of the X System</div>
-            </div>
-
-            <h2>9.11 UI Design Methodology (Frank Ludolph)</h2>
-            <ol>
-                <li>Examine the Use Case Model (tasks users perform).</li>
-                <li>Task and Object Modelling (structure of tasks).</li>
-                <li>Metaphor Selection (e.g. Shopping Cart, Desktop).</li>
-                <li>Interaction Design and Rough Layout.</li>
-                <li>Detailed Presentation and Graphics Design.</li>
-                <li>GUI Construction (Modal vs non-modal dialogs).</li>
-                <li>Usability Evaluation (Nielsen's Checklist).</li>
-            </ol>
-            
-            <div class="key-point">
-                <strong>Implications of Human Cognition:</strong>
-                <p>Limited memory (7±2 items). Provide frequent <strong>task closures</strong> to give user relief. Prioritize recognition over recall.</p>
-            </div>
+    <!-- CHALLENGES -->
+    <div class="topic-card open" id="t1-challenges">
+      <div class="topic-header" onclick="toggleTopic('t1-challenges')">
+        <div class="topic-header-left">
+          <div class="topic-icon">⚡</div>
+          <h3>Key Challenges Facing Indian Industry</h3>
         </div>
-
-
-        <!-- ==========================================
-             CHAPTER 6: DFD & SA-SD
-        =========================================== -->
-        <div id="dfd" class="section">
-            <h1>Chapter 6: Function-Oriented Design (SA/SD & DFD)</h1>
-
-            <h2>6.1 & 6.2 SA/SD METHODOLOGY</h2>
-            <div class="def-card">
-                <h4>Function-Oriented Design:</h4>
-                <p>Views system as a black box. Successively decomposes high-level functions via Top-Down decomposition.</p>
-            </div>
-            <p><strong>SA (Structured Analysis):</strong> Transforms SRS into a DFD (What system does).<br>
-            <strong>SD (Structured Design):</strong> Transforms DFD into a Structure Chart (How it's structured).</p>
-            
-            <div class="diagram-container">
-                <div class="mermaid">
-                    flowchart LR
-                    SRS[SRS Document] -- SA --> DFD[DFD Model]
-                    DFD -- SD --> SC[Structure Chart]
-                </div>
-                <div class="diagram-caption">Figure 6.1 — SA/SD Methodology</div>
-            </div>
-
-            <h2>6.4 & 6.5 Data Flow Diagrams (DFDs)</h2>
-            <p>DFD is a hierarchical bubble chart displaying processing activities and data flow. It absolutely <strong>DOES NOT verify control flow, algorithmic logic or loops.</strong></p>
-
-            <h3>DFD Symbols</h3>
-            <table>
-                <tr><th>Symbol</th><th>Name</th><th>Description</th></tr>
-                <tr><td>Circle</td><td>Function / Bubble</td><td>Annotated with a Verb (except context level).</td></tr>
-                <tr><td>Rectangle</td><td>External Entity</td><td>Source/destination of info.</td></tr>
-                <tr><td>Parallel Lines</td><td>Data Store</td><td>Logical or physical file/database.</td></tr>
-                <tr><td>Arrow</td><td>Data Flow</td><td>Movement of data.</td></tr>
-            </table>
-
-            <div class="key-point">
-                <p><strong>Synchronous:</strong> Bubbles directly connected by flow. <strong>Asynchronous:</strong> Connected via Data Store.</p>
-                <p><strong>Data Dictionary:</strong> Single repository listing all data items across all levels.</p>
-            </div>
-
-            <h2>6.7 Developing the DFD Model</h2>
-            <ul>
-                <li><strong>Level 0 (Context):</strong> Only ONE bubble (Noun). Shows all external boundaries.</li>
-                <li><strong>Level 1:</strong> 3-7 bubbles (Verbs). External entities removed/hidden.</li>
-                <li><strong>Balancing:</strong> Data flowing into/out of a bubble must exactly match the inflows/outflows of its next-level decomposition.</li>
-            </ul>
-
-            <h2>6.8 DFD Examples</h2>
-            
-            <h3>Example 6.1: RMS Software</h3>
-            <div class="diagram-container">
-                <div class="mermaid">
-                    flowchart LR
-                    U[User] -- 3 integers --> B((RMS Calculating Software))
-                    B -- rms-result --> U
-                </div>
-                <div class="diagram-caption">Level 0: Context Diagram for RMS</div>
-            </div>
-            <div class="diagram-container">
-                <div class="mermaid">
-                    flowchart LR
-                    U[User] -- data-items --> P1((0.1 Accept Input))
-                    P1 -- data-items --> P2((0.2 Validate Numbers))
-                    P2 -- valid-data --> P3((0.3 Calculate RMS))
-                    P3 -- rms-result --> U
-                </div>
-                <div class="diagram-caption">Level 1 DFD for RMS Software</div>
-            </div>
-
-            <h3>Example 6.3: Supermarket Prize Scheme</h3>
-            <div class="diagram-container">
-                <div class="mermaid">
-                    flowchart TD
-                    C[Customer] -- reg-data --> P1((0.1 Register Customer))
-                    P1 -- CN + Address --> C
-                    
-                    P1 -- customer-data --> D1[(Customer DB)]
-                    
-                    CL[Clerk] -- sales-details --> P2((0.2 Register Sales))
-                    P2 --> D2[(Sales DB)]
-                    
-                    M[Manager] -- gen-winner-cmd --> P3((0.3 Generate Winner List))
-                    P3 -- winner-list --> M
-                </div>
-                <div class="diagram-caption">Level 1 DFD for Supermarket Prize</div>
-            </div>
-
-            <h2>6.10 Structure Chart</h2>
-            <p>Transforms DFD to module architecture. Uses <strong>Transform Analysis</strong> (central processing transform surrounded by afferent/input and efferent/output branches) and <strong>Transaction Analysis</strong> (dispatcher handles different types).</p>
-
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="concept-block">
+          <h4>The Big 6 Challenges</h4>
+          <div class="key-points">
+            <div class="key-point"><strong>🏗️ Infrastructure Gaps</strong>Poor roads, inconsistent power, underdeveloped warehousing raise costs and delay delivery.</div>
+            <div class="key-point"><strong>👷 Skilled Workforce Shortage</strong>Big workforce, but lacks advanced skills for robotics, AI, and data analytics.</div>
+            <div class="key-point"><strong>📋 Regulatory Hurdles</strong>Complex bureaucracy, frequent policy changes, and slow approvals discourage investment.</div>
+            <div class="key-point"><strong>💰 Finance Access</strong>SMEs face high interest rates and strict lending norms; hard to fund growth.</div>
+            <div class="key-point"><strong>🌿 Sustainability Pressure</strong>New green regulations add compliance costs but ignoring them risks shutdowns.</div>
+            <div class="key-point"><strong>🌐 Global Competition</strong>Competing on price, quality, and innovation against highly automated global rivals.</div>
+          </div>
         </div>
-
-        <!-- ==========================================
-             CHAPTER 7: OOD & UML
-        =========================================== -->
-        <div id="uml" class="section">
-            <h1>Chapter 7: Object Modelling Using UML</h1>
-
-            <h2>7.1 OOP Concepts</h2>
-            <ul>
-                <li><strong>Class & Object:</strong> Class is ADT template, Object is the instance.</li>
-                <li><strong>Abstraction:</strong> Hiding irrelevant details.</li>
-                <li><strong>Encapsulation:</strong> Data hidden inside methods; weak coupling.</li>
-                <li><strong>Polymorphism:</strong> Static (compile-time overloading) and Dynamic (run-time overriding).</li>
-                <li><strong>Inheritance:</strong> Superclass generic logic reused in subclass.</li>
-            </ul>
-
-            <h2>7.2 Class Relationships</h2>
-            <table>
-                <tr><th>Type</th><th>Meaning</th><th>UML Symbol</th></tr>
-                <tr><td>Association</td><td>Connected/Collaborate</td><td>Solid line</td></tr>
-                <tr><td>Aggregation</td><td>Weak "has-a"</td><td>Empty Diamond ◇</td></tr>
-                <tr><td>Composition</td><td>Strong "has-a"</td><td>Filled Diamond ◆</td></tr>
-                <tr><td>Inheritance</td><td>"is-a"</td><td>Empty Arrow ▷</td></tr>
-            </table>
-
-            <h2>7.4 UML Views</h2>
-            <ol>
-                <li><strong>Users' View (Central):</strong> Use Case Diagram.</li>
-                <li><strong>Structural View:</strong> Static - Class & Object Diagram.</li>
-                <li><strong>Behavioural View:</strong> Dynamic - Sequence, Activity, State, Collaboration.</li>
-                <li><strong>Implementation View:</strong> Component Diagram.</li>
-                <li><strong>Environmental View:</strong> Deployment Diagram.</li>
-            </ol>
-
-            <h2>7.5 Use Case Diagram</h2>
-            <p>Details structural functionality of system from actor perspective. Contains main workflows and Scenarios.</p>
-            <div class="diagram-container">
-                <div class="mermaid">
-                    flowchart LR
-                    Member([Member])
-                    Librarian([Librarian])
-                    
-                    subgraph Library System
-                        direction TB
-                        UC1((return-book))
-                        UC2((issue-book))
-                        UC3((check-reservation))
-                    end
-                    
-                    Member --- UC1
-                    Member --- UC2
-                    Librarian --- UC2
-                    UC2 -. "«include»" .-> UC3
-                </div>
-                <div class="diagram-caption">Use Case Diagram Example (Library)</div>
-            </div>
-
-            <h2>7.6 Class Diagram</h2>
-            <div class="diagram-container html-diagram">
-                <div class="html-window" style="text-align: center; font-family: 'Inter', sans-serif;">
-                    <div style="background:var(--primary); color:white; padding:10px; font-weight:bold;">LibraryMember</div>
-                    <div style="padding:10px; border-bottom:1px solid #333; background:var(--bg);">
-                        - memberName: String<br>- membershipNo: Integer
-                    </div>
-                    <div style="padding:10px; background:var(--bg);">
-                        + issueBook(in name): Boolean<br>+ returnBook()
-                    </div>
-                </div>
-            </div>
-            <div class="diagram-container">
-                <div class="mermaid">
-                    classDiagram
-                    LibraryMember <|-- Faculty
-                    LibraryMember <|-- Student
-                    LibraryMember "1" o-- "0..*" Book : Borrows
-                </div>
-                <div class="diagram-caption">Class Diagram - Inheritance & Aggregation</div>
-            </div>
-
-            <h2>7.7 Interaction Diagrams</h2>
-            <p><strong>Sequence Diagram:</strong> Flow of time downwards via Lifelines and Activation symbols.</p>
-            <div class="diagram-container">
-                <div class="mermaid">
-                    sequenceDiagram
-                    actor Librarian
-                    participant MemberUI
-                    participant LibraryMember
-                    participant BookRegister
-                    
-                    Librarian->>MemberUI: renewBook()
-                    MemberUI->>LibraryMember: getMemberDetails
-                    LibraryMember-->>MemberUI: validStatus
-                    MemberUI->>BookRegister: checkReservation
-                    BookRegister-->>MemberUI: reserveStatus
-                    MemberUI-->>Librarian: confirmation
-                </div>
-                <div class="diagram-caption">Figure 7.30 — Sequence Diagram (Renew Book)</div>
-            </div>
-
-            <h2>7.8 Activity Diagram</h2>
-            <p>Similar to flow charts but handles parallel processes with Forks and Joins.</p>
-            <div class="diagram-container">
-                <div class="mermaid">
-                    stateDiagram-v2
-                    state fork_state <<fork>>
-                    state join_state <<join>>
-
-                    [*] --> ReceiveFees
-                    ReceiveFees --> fork_state
-                    fork_state --> AllotRoom : Hostel Office
-                    fork_state --> MedicalCheckup : Hospital
-                    fork_state --> CheckRecord : Academic
-                    AllotRoom --> join_state
-                    MedicalCheckup --> join_state
-                    CheckRecord --> join_state
-                    join_state --> IssueIDCard
-                    IssueIDCard --> [*]
-                </div>
-                <div class="diagram-caption">Figure 7.32 — Activity Diagram (Student Admission)</div>
-            </div>
-
-            <h2>7.9 State Chart Diagram</h2>
-            <p>Object state changes via events and guards across its lifecycle. Fixes FSM state explosion with composite states.</p>
-            <div class="diagram-container">
-                <div class="mermaid">
-                    stateDiagram-v2
-                    [*] --> NewOrder
-                    NewOrder --> AcceptedOrder : [creditOK] order-accepted
-                    NewOrder --> RejectedOrder : [!creditOK] 
-                    AcceptedOrder --> FulfilledOrder : [inStock] dispatched
-                    AcceptedOrder --> PendingOrder : [!inStock]
-                    RejectedOrder --> [*]
-                    FulfilledOrder --> [*]
-                </div>
-                <div class="diagram-caption">Figure 7.33 — State Chart Diagram (Order)</div>
-            </div>
-
+        <div class="example-box">
+          <p><strong>Infrastructure → Textile Factory, Tirupur:</strong> A knitwear exporter faces 6-hour daily power cuts, forcing them to run diesel generators — adding ₹8/unit to production costs, making exports uncompetitive vs. Bangladesh.</p>
         </div>
-
-        <!-- ==========================================
-             TABLES SECTION
-        =========================================== -->
-        <div id="tables" class="section">
-            <h1>Quick Reference Tables</h1>
-            
-            <h2>Table 1: Association vs Aggregation vs Composition</h2>
-            <table>
-                <tr><th>Feature</th><th>Association</th><th>Aggregation</th><th>Composition</th></tr>
-                <tr><td>Meaning</td><td>Knows/Uses</td><td>Whole-Part (Independent)</td><td>Whole-Part (Dependent)</td></tr>
-                <tr><td>Symbol</td><td>Line</td><td>Empty Diamond</td><td>Filled Diamond</td></tr>
-                <tr><td>Example</td><td>Student uses Book</td><td>Document has Paragraphs</td><td>Order has Items</td></tr>
-            </table>
-
-            <h2>Table 2: SA vs SD</h2>
-            <table>
-                <tr><th>Feature</th><th>Structured Analysis</th><th>Structured Design</th></tr>
-                <tr><td>Input/Output</td><td>SRS → DFD Model</td><td>DFD → Structure Chart</td></tr>
-                <tr><td>Focus</td><td>WHAT the system does</td><td>HOW it is structured</td></tr>
-            </table>
-
-            <h2>Table 3: DFD Levels Summary</h2>
-            <table>
-                <tr><th>Level</th><th>Bubbles</th><th>Content</th></tr>
-                <tr><td>Level 0</td><td>Exactly 1</td><td>Entire system as one noun. All external entities.</td></tr>
-                <tr><td>Level 1</td><td>3–7</td><td>Decomposed major functions (verbs). No external entities.</td></tr>
-                <tr><td>Level N</td><td>3–7 per parent</td><td>Further decomposition logic.</td></tr>
-            </table>
-            
-            <h2>Table 4: Mode-based vs Modeless</h2>
-            <table>
-                <tr><th>Feature</th><th>Mode-based</th><th>Modeless</th></tr>
-                <tr><td>Command Availability</td><td>Restricted per mode</td><td>Always available</td></tr>
-                <tr><td>Tracking</td><td>User must track state</td><td>Simpler, transparent</td></tr>
-                <tr><td>Example</td><td>vi text editor</td><td>Web browsers, Notepad</td></tr>
-            </table>
-        </div>
-
+      </div>
     </div>
 
-    <script>
-        function switchTab(tabId) {
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
-            event.currentTarget.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
-            window.dispatchEvent(new Event('resize')); 
-        }
-    </script>
+    <!-- OPPORTUNITIES -->
+    <div class="topic-card" id="t1-opps">
+      <div class="topic-header" onclick="toggleTopic('t1-opps')">
+        <div class="topic-header-left">
+          <div class="topic-icon">🚀</div>
+          <h3>Opportunities for Growth</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="key-points">
+          <div class="key-point"><strong>🤖 Industry 4.0</strong>AI, IoT, automation, advanced robotics — India's IT ecosystem makes it a natural leader.</div>
+          <div class="key-point"><strong>🎓 Skill Development</strong>PMKVY and industry-academia ties can bridge the talent gap.</div>
+          <div class="key-point"><strong>♻️ Green Manufacturing</strong>EVs, renewable energy, waste-to-energy — eco-friendly products command premiums.</div>
+          <div class="key-point"><strong>📊 Ease of Doing Business</strong>GST, Atmanirbhar Bharat, Make in India simplify operations and attract FDI.</div>
+          <div class="key-point"><strong>📦 Export Promotion</strong>PLI scheme boosts electronics, textiles, pharma — ₹2 lakh crore incentive package.</div>
+          <div class="key-point"><strong>🤝 Public-Private Partnerships</strong>Smart industrial parks, digital infrastructure, bridging gaps together.</div>
+        </div>
+        <div class="example-box">
+          <p><strong>Industry 4.0 → Tata Motors, Pune:</strong> Tata's smart factory uses IoT sensors on assembly lines, reducing unplanned downtime by 25% and cutting defect rates. India's IT backbone makes this scaling possible.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SSI -->
+    <div class="topic-card" id="t1-ssi">
+      <div class="topic-header" onclick="toggleTopic('t1-ssi')">
+        <div class="topic-header-left">
+          <div class="topic-icon">🏭</div>
+          <h3>Small Scale Industries (SSI)</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          SSIs contribute <strong>~55% of total industrial output</strong> and <strong>40% of exports</strong> in India. They have low capital intensity and high labour orientation — vital for employment and regional balance.
+        </div>
+        <div class="concept-block" style="margin-top:18px;">
+          <h4>Core Objectives of SSI</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+            <span class="tag tag-orange">Expand Employment</span>
+            <span class="tag tag-blue">Modern Techniques</span>
+            <span class="tag tag-green">Rural Dispersal</span>
+            <span class="tag tag-pink">Consumer Goods Production</span>
+            <span class="tag tag-purple">Mobilize Local Skills</span>
+            <span class="tag tag-orange">Equitable Income Distribution</span>
+          </div>
+        </div>
+        <div class="concept-block" style="margin-top:18px;">
+          <h4>Linkage: Small ↔ Medium ↔ Large</h4>
+          <p style="color:var(--text-muted);font-size:14px;line-height:1.7;">Large industries outsource components to SSIs — mutually beneficial. SSIs have lower overheads so unit cost is lower. Large industries provide guidance to raise quality. This interdependence is essential for overall economic growth.</p>
+        </div>
+        <div class="example-box">
+          <p><strong>Maruti Suzuki's Supplier Ecosystem:</strong> Maruti relies on 400+ Tier-1 and hundreds of Tier-2 SSI suppliers for parts like rubber gaskets, bolts, and electronic switches. These small units survive and thrive because of this relationship.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTERPRISE FORMS -->
+    <div class="topic-card" id="t1-forms">
+      <div class="topic-header" onclick="toggleTopic('t1-forms')">
+        <div class="topic-header-left">
+          <div class="topic-icon">🏢</div>
+          <h3>Types & Forms of Enterprises</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <table class="compare-table">
+          <tr>
+            <th>Form</th>
+            <th>Key Feature</th>
+            <th>Liability</th>
+            <th>Best For</th>
+            <th>Real Example</th>
+          </tr>
+          <tr>
+            <td><strong>Sole Proprietorship</strong></td>
+            <td>One person, full control</td>
+            <td>Unlimited</td>
+            <td>Tutors, local shops, freelancers</td>
+            <td>A local kirana store owner in Mumbai</td>
+          </tr>
+          <tr>
+            <td><strong>Partnership</strong></td>
+            <td>2+ people, shared profit/loss</td>
+            <td>Unlimited</td>
+            <td>CA firms, law firms, traders</td>
+            <td>Deloitte India started as a partnership</td>
+          </tr>
+          <tr>
+            <td><strong>LLP</strong></td>
+            <td>Flexible + limited liability</td>
+            <td>Limited</td>
+            <td>Tech startups, consultancies</td>
+            <td>Many early-stage startups use LLP</td>
+          </tr>
+          <tr>
+            <td><strong>OPC</strong></td>
+            <td>Solo entrepreneur + limited liability</td>
+            <td>Limited</td>
+            <td>Solo consultants, small tech</td>
+            <td>A solo app developer registers OPC</td>
+          </tr>
+          <tr>
+            <td><strong>Pvt. Ltd. Company</strong></td>
+            <td>Separate legal entity, raise funds</td>
+            <td>Limited</td>
+            <td>Startups with investors</td>
+            <td>Zomato, Paytm started as Pvt. Ltd.</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ UNIT 2 ══════════════ -->
+  <section class="unit-section" id="unit-2" data-unit="2">
+    <div class="unit-header">
+      <div class="unit-badge">U2</div>
+      <div class="unit-header-text">
+        <h2>Behavioral Aspects of Entrepreneurs</h2>
+        <p>What separates successful entrepreneurs from the rest — traits, mindset, values, and how personality shapes business decisions.</p>
+      </div>
+    </div>
+
+    <!-- 10 TRAITS -->
+    <div class="topic-card open" id="t2-traits">
+      <div class="topic-header" onclick="toggleTopic('t2-traits')">
+        <div class="topic-header-left">
+          <div class="topic-icon">🧠</div>
+          <h3>10 Core Entrepreneurial Traits</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="key-points" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+          <div class="key-point"><strong>1. Curiosity</strong>Continuously seek new opportunities. Ask "why?" before accepting the status quo.</div>
+          <div class="key-point"><strong>2. Willingness to Experiment</strong>Run structured tests (design thinking) before committing. Validate ideas with real users.</div>
+          <div class="key-point"><strong>3. Adaptability</strong>Pivot when circumstances change. No plan survives first contact with reality.</div>
+          <div class="key-point"><strong>4. Decisiveness</strong>Make hard calls and own them. Correct course boldly, not timidly.</div>
+          <div class="key-point"><strong>5. Self-Awareness</strong>Know your strengths & weaknesses. Hire people who complement, not mirror, you.</div>
+          <div class="key-point"><strong>6. Risk Tolerance</strong>Embrace calculated risk. Actively manage the risk-reward relationship.</div>
+          <div class="key-point"><strong>7. Comfort with Failure</strong>70% of startups survive 2 years — failure is probable. Learn and move forward.</div>
+          <div class="key-point"><strong>8. Persistence</strong>Failure = opportunity to learn. Keep going until you reach the goal.</div>
+          <div class="key-point"><strong>9. Innovative Thinking</strong>Improve existing solutions, not just invent new ones. Spot the gap others ignore.</div>
+          <div class="key-point"><strong>10. Long-Term Focus</strong>Launch is just the beginning. Build systems that outlast the founding energy.</div>
+        </div>
+        <div class="example-box">
+          <p><strong>Reed Hastings — Adaptability:</strong> Netflix started as a DVD mail service. When streaming became viable, Hastings pivoted entirely, cannibalizing his own revenue stream before a competitor could. <strong>Today Netflix has 270M+ subscribers.</strong></p>
+        </div>
+        <div class="example-box" style="background:linear-gradient(135deg,rgba(108,143,255,.08),rgba(108,143,255,.03));border-color:rgba(108,143,255,.25);">
+          <p style="color:var(--text-muted);">
+          <span style="display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);font-family:'DM Mono',monospace;margin-bottom:8px;">💡 Indian Context</span>
+          <strong>Byju Raveendran — Curiosity + Innovation:</strong> A CAT tutor who noticed students learned better from his informal explanations, he packaged that into an app. BYJU's became a $22 billion edtech giant by reimagining education, not inventing it.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTREPRENEURIAL MINDSET -->
+    <div class="topic-card" id="t2-mindset">
+      <div class="topic-header" onclick="toggleTopic('t2-mindset')">
+        <div class="topic-header-left">
+          <div class="topic-icon">💫</div>
+          <h3>Values, Attitudes &amp; Mindset</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          Entrepreneurship is not just business creation. It's a <strong>mindset</strong> — embracing change, challenging the status quo, and seeing opportunity where others see obstacles.
+        </div>
+        <div class="key-points" style="margin-top:16px;">
+          <div class="key-point"><strong>Opportunity Recognition</strong>Airbnb founders couldn't afford rent → rented their living room → $75 billion company.</div>
+          <div class="key-point"><strong>Resilience</strong>Steve Jobs was fired from Apple, founded NeXT & Pixar, then returned to save Apple.</div>
+          <div class="key-point"><strong>Visionary Leadership</strong>Elon Musk's SpaceX & Tesla chase 30-year visions, not quarterly profits.</div>
+          <div class="key-point"><strong>Resourcefulness</strong>Michael Dell started Dell Computers with $6,000 from his dorm room.</div>
+          <div class="key-point"><strong>Ethical Practice</strong>Patagonia gives 1% of revenue to environment — built loyalty that money can't buy.</div>
+          <div class="key-point"><strong>Continuous Learning</strong>Oprah Winfrey evolved from talk show host to media mogul through relentless self-development.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ UNIT 3 ══════════════ -->
+  <section class="unit-section" id="unit-3" data-unit="3">
+    <div class="unit-header">
+      <div class="unit-badge">U3</div>
+      <div class="unit-header-text">
+        <h2>Project Formulation</h2>
+        <p>How to evaluate whether a business idea is viable — from understanding demand to financial projections, technical planning, and securing funding.</p>
+      </div>
+    </div>
+
+    <!-- MARKET DEMAND -->
+    <div class="topic-card open" id="t3-demand">
+      <div class="topic-header" onclick="toggleTopic('t3-demand')">
+        <div class="topic-header-left">
+          <div class="topic-icon">📊</div>
+          <h3>Analysis of Market Demand</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          Market &amp; demand analysis identifies <strong>aggregate demand</strong> for a product and the <strong>market share</strong> a project is expected to capture. It helps management decide if they can profitably enter a market.
+        </div>
+        <div class="concept-block" style="margin-top:18px;">
+          <h4>What a Market Survey Seeks</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+            <span class="tag tag-orange">Total Demand & Growth Rate</span>
+            <span class="tag tag-blue">Demand by Market Segment</span>
+            <span class="tag tag-green">Price Elasticity</span>
+            <span class="tag tag-pink">Buyer Motives</span>
+            <span class="tag tag-purple">Purchasing Intentions</span>
+            <span class="tag tag-orange">Unsatisfied Needs</span>
+            <span class="tag tag-blue">Distribution Preferences</span>
+            <span class="tag tag-green">Socio-economic Buyer Profile</span>
+          </div>
+        </div>
+        <div class="concept-block" style="margin-top:18px;">
+          <h4>Demand–Supply Gap</h4>
+          <p style="color:var(--text-muted);font-size:14px;line-height:1.7;">The gap between what consumers desire and what producers supply. A <strong style="color:var(--text);">positive gap</strong> (demand &gt; supply) = business opportunity. A <strong style="color:var(--text);">negative gap</strong> = market saturation risk.</p>
+        </div>
+        <div class="example-box">
+          <p><strong>COVID-19 Sanitizer Demand-Supply Gap:</strong> In March 2020, demand for hand sanitizers exploded 10x overnight while supply stayed flat. Entrepreneurs who spotted this gap and entered fast (e.g., distilleries pivoting to sanitizer production) captured enormous profits.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINANCIAL ANALYSIS -->
+    <div class="topic-card" id="t3-financial">
+      <div class="topic-header" onclick="toggleTopic('t3-financial')">
+        <div class="topic-header-left">
+          <div class="topic-icon">💹</div>
+          <h3>Financial &amp; Profitability Analysis</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="flow-steps">
+          <div class="flow-step"><span class="num">1</span>Estimate Project Cost</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">2</span>Choose Finance Mix</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">3</span>Project Financials</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">4</span>Run Profitability Tools</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">5</span>Risk Analysis</div>
+        </div>
+        <div class="concept-block" style="margin-top:20px;">
+          <h4>Profitability Analysis Tools</h4>
+          <table class="compare-table">
+            <tr><th>Tool</th><th>What it measures</th><th>Real-Life Use</th></tr>
+            <tr><td><strong>Break-Even Analysis</strong></td><td>Output level where Revenue = Cost (zero profit)</td><td>A chai shop needs to sell 80 cups/day to break even</td></tr>
+            <tr><td><strong>NPV (Net Present Value)</strong></td><td>PV of all future cash flows minus initial investment</td><td>If NPV &gt; 0, the solar farm investment is worth it</td></tr>
+            <tr><td><strong>IRR</strong></td><td>Discount rate where NPV = 0 (expected % return)</td><td>IRR = 18% vs bank rate 10% → invest!</td></tr>
+            <tr><td><strong>Payback Period</strong></td><td>Years to recover initial investment</td><td>₹10L investment, ₹2L/year → 5-year payback</td></tr>
+            <tr><td><strong>Profitability Index</strong></td><td>PV of inflows ÷ initial investment</td><td>PI &gt; 1 = project creates value</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECHNICAL ANALYSIS -->
+    <div class="topic-card" id="t3-technical">
+      <div class="topic-header" onclick="toggleTopic('t3-technical')">
+        <div class="topic-header-left">
+          <div class="topic-icon">⚙️</div>
+          <h3>Technical Analysis</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          Technical analysis evaluates whether the project can be <strong>operationally implemented</strong> — the right location, capacity, technology, and processes.
+        </div>
+        <div class="key-points" style="margin-top:16px;">
+          <div class="key-point"><strong>📍 Location Analysis</strong>Raw material proximity, market access, labour, and infrastructure all affect location choice.</div>
+          <div class="key-point"><strong>🏗️ Plant Capacity</strong>Installed capacity vs. utilized capacity. Gradual ramp-up is typical.</div>
+          <div class="key-point"><strong>🔧 Machinery Selection</strong>Manual vs. automated. Cost, efficiency, maintenance trade-offs.</div>
+          <div class="key-point"><strong>📋 Production Planning</strong>Process flow charts, raw material estimates, labour scheduling.</div>
+          <div class="key-point"><strong>🌿 Environmental Compliance</strong>Pollution control, licenses, worker safety — non-negotiable today.</div>
+        </div>
+        <div class="example-box">
+          <p><strong>Amul Dairy, Anand, Gujarat:</strong> Amul chose Anand for its central location in a milk-rich state, access to railways, and abundant local labour. This technical location decision gave Amul a structural cost advantage that competitors could never replicate.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT FINANCING -->
+    <div class="topic-card" id="t3-financing">
+      <div class="topic-header" onclick="toggleTopic('t3-financing')">
+        <div class="topic-header-left">
+          <div class="topic-icon">🏦</div>
+          <h3>Project Financing in India</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          Project financing funds <strong>long-term infrastructure/industrial projects</strong> based on the project's own cash flows — not the sponsor's balance sheet. Assets &amp; rights of the project serve as collateral.
+        </div>
+        <div class="key-points" style="margin-top:16px;">
+          <div class="key-point"><strong>🏛️ Debt Financing</strong>Loans from banks. Most common. Must repay with interest. Example: IDFC bank funding a highway project.</div>
+          <div class="key-point"><strong>📈 Equity Financing</strong>Sell ownership stake. Investors share profits &amp; risk. Example: Reliance raising equity for Jio.</div>
+          <div class="key-point"><strong>🎁 Grants/Subsidies</strong>Government-backed, no repayment. Example: MSME ministry subsidies for textile units.</div>
+          <div class="key-point"><strong>🌐 Crowdfunding</strong>Platforms like Ketto or Milaap pool small contributions. Great for social projects.</div>
+          <div class="key-point"><strong>🦁 Venture Capital</strong>VC firms like Sequoia or Nexus fund high-growth startups in exchange for equity.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT MANAGEMENT -->
+    <div class="topic-card" id="t3-mgmt">
+      <div class="topic-header" onclick="toggleTopic('t3-mgmt')">
+        <div class="topic-header-left">
+          <div class="topic-icon">🗓️</div>
+          <h3>Project Management Phases</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="flow-steps">
+          <div class="flow-step"><span class="num">1</span>Initiation — Feasibility &amp; Goals</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">2</span>Pre-Construction — Team &amp; Plans</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">3</span>Execution — Build it</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">4</span>Commissioning — Test &amp; Hand Over</div>
+        </div>
+        <div class="example-box" style="margin-top:16px;">
+          <p><strong>Mumbai Metro Line 3:</strong> Initiation involved a feasibility study in 2006. Pre-construction took 7 years of planning, tunneling approvals, and land clearances. Execution involved 33 km of underground tunneling. Commissioning happened in phases from 2023, with the client (MMRC) trained to operate the system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ UNIT 4 ══════════════ -->
+  <section class="unit-section" id="unit-4" data-unit="4">
+    <div class="unit-header">
+      <div class="unit-badge">U4</div>
+      <div class="unit-header-text">
+        <h2>Behaviour, Leadership &amp; Time Management</h2>
+        <p>Personality models, leadership theories, and how to manage time for maximum impact using the Eisenhower Matrix.</p>
+      </div>
+    </div>
+
+    <!-- PERSONALITY MODELS -->
+    <div class="topic-card open" id="t4-personality">
+      <div class="topic-header" onclick="toggleTopic('t4-personality')">
+        <div class="topic-header-left">
+          <div class="topic-icon">🎭</div>
+          <h3>Personality Models</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="concept-block">
+          <h4>Big Five (OCEAN) — Most research-backed model</h4>
+          <table class="compare-table">
+            <tr><th>Trait</th><th>High Score</th><th>Low Score</th><th>Entrepreneur Link</th></tr>
+            <tr><td><strong>O</strong>penness</td><td>Creative, curious, adventurous</td><td>Routine, traditional</td><td>High O = seeks new markets</td></tr>
+            <tr><td><strong>C</strong>onscientiousness</td><td>Disciplined, organized, reliable</td><td>Spontaneous, flexible</td><td>High C = executes plans well</td></tr>
+            <tr><td><strong>E</strong>xtraversion</td><td>Social, energized by people</td><td>Introvert, prefers solitude</td><td>High E = better networking</td></tr>
+            <tr><td><strong>A</strong>greeableness</td><td>Empathetic, cooperative</td><td>Competitive, self-focused</td><td>Low A can drive tough decisions</td></tr>
+            <tr><td><strong>N</strong>euroticism</td><td>Anxious, emotionally reactive</td><td>Calm, resilient</td><td>Low N = handles startup stress</td></tr>
+          </table>
+        </div>
+        <div class="concept-block" style="margin-top:24px;">
+          <h4>MBTI — 4 Dimensions</h4>
+          <div class="key-points">
+            <div class="key-point"><strong>E vs I — Energy source</strong>Extravert = energized by group. Introvert = energized by solitude. <em>Group discussion vs. solo study.</em></div>
+            <div class="key-point"><strong>S vs N — Information</strong>Sensing = facts & details. Intuition = big picture & patterns. <em>Step-by-step vs. vision-first.</em></div>
+            <div class="key-point"><strong>T vs F — Decisions</strong>Thinking = logic. Feeling = values & emotions. <em>Performance metrics vs. employee wellbeing.</em></div>
+            <div class="key-point"><strong>J vs P — Structure</strong>Judging = planned & organized. Perceiving = flexible & spontaneous. <em>Fixed timetable vs. free-flowing.</em></div>
+          </div>
+        </div>
+        <div class="concept-block" style="margin-top:24px;">
+          <h4>Other Key Models</h4>
+          <div class="key-points">
+            <div class="key-point"><strong>Psychoanalytic (Freud)</strong>Id (impulse) vs Ego (rational) vs Superego (moral). A student tempted to cheat = Id; choosing not to = Superego; studying instead = Ego.</div>
+            <div class="key-point"><strong>Humanistic (Maslow)</strong>Self-actualization = achieving full potential. An artist pursuing music without financial gain.</div>
+            <div class="key-point"><strong>Social-Cognitive (Bandura)</strong>Reciprocal determinism — person ↔ behaviour ↔ environment. A child who sees parents being polite, imitates it.</div>
+            <div class="key-point"><strong>Behavioural</strong>Reinforcement shapes behaviour. An employee works harder with incentives (reward) or less with punishment.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERSHIP -->
+    <div class="topic-card" id="t4-leadership">
+      <div class="topic-header" onclick="toggleTopic('t4-leadership')">
+        <div class="topic-header-left">
+          <div class="topic-icon">👑</div>
+          <h3>Leadership Concepts &amp; Theories</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          Leadership = <strong>influencing people to strive willingly for group objectives</strong>. It is a continuous, spontaneous process — not forced or one-time.
+        </div>
+        <div class="concept-block" style="margin-top:20px;">
+          <h4>Three Core Theories</h4>
+          <table class="compare-table">
+            <tr><th>Theory</th><th>Core Idea</th><th>Key Claim</th><th>Example</th></tr>
+            <tr>
+              <td><strong>Trait Theory</strong></td>
+              <td>Leaders are born with specific qualities</td>
+              <td>Intelligence, charisma, courage = leader traits</td>
+              <td>Mahatma Gandhi was a natural communicator and visionary — traits he was born with.</td>
+            </tr>
+            <tr>
+              <td><strong>Behavioural Theory</strong></td>
+              <td>Leadership is learned behaviour, not genetics</td>
+              <td>Ohio State: "Initiating Structure" (task) + "Consideration" (people)</td>
+              <td>A manager who both sets clear targets AND respects team feelings (high on both dimensions).</td>
+            </tr>
+            <tr>
+              <td><strong>Contingency Theory (Fiedler)</strong></td>
+              <td>Best leadership style depends on the situation</td>
+              <td>Task-directed OR Human Relations style, match it to the context</td>
+              <td>During a crisis → task-directed. Building a creative team → human relations style.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="example-box">
+          <p><strong>N.R. Narayana Murthy (Infosys) — Behavioural + Trait:</strong> Murthy combined visionary traits (integrity, simplicity) with behaviours (transparent communication, systematic planning) to build India's first truly global IT company. His style shifted situationally — structured for operations, relationship-focused for culture.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIME MANAGEMENT -->
+    <div class="topic-card" id="t4-time">
+      <div class="topic-header" onclick="toggleTopic('t4-time')">
+        <div class="topic-header-left">
+          <div class="topic-icon">⏰</div>
+          <h3>Time Management &amp; Eisenhower Matrix</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          Time Management = <strong>systematic planning and control of time</strong> to increase efficiency and productivity. The Eisenhower Matrix separates what matters from what feels urgent.
+        </div>
+        <div style="margin-top:20px;">
+          <div class="matrix-axis-y">← IMPORTANT →</div>
+          <div class="matrix-grid">
+            <div class="matrix-cell q1">
+              <div class="q-label">Q1 · Urgent + Important</div>
+              <p>Do it NOW</p>
+              <small>Crisis, deadlines, emergencies. Exam tomorrow you haven't studied for. Client emergency.</small>
+            </div>
+            <div class="matrix-cell q2">
+              <div class="q-label">Q2 · Important, Not Urgent ⭐</div>
+              <p>Schedule it — THIS is where winners live</p>
+              <small>Planning, learning, exercise, relationship building. Study 3 weeks before the exam.</small>
+            </div>
+            <div class="matrix-cell q3">
+              <div class="q-label">Q3 · Urgent, Not Important</div>
+              <p>Delegate it</p>
+              <small>Most interruptions, some meetings, others' minor requests. Feels productive but isn't.</small>
+            </div>
+            <div class="matrix-cell q4">
+              <div class="q-label">Q4 · Neither</div>
+              <p>Eliminate it</p>
+              <small>Doomscrolling, binge watching, time-wasting activities with no return.</small>
+            </div>
+          </div>
+          <div class="matrix-axis-x"><span>NOT URGENT</span><span>URGENT →</span></div>
+        </div>
+        <div class="concept-block" style="margin-top:24px;">
+          <h4>5 Key Time Management Strategies</h4>
+          <div class="key-points">
+            <div class="key-point"><strong>Goal Setting & Prioritization</strong>Clear goals give direction. Focus on important + time-sensitive first.</div>
+            <div class="key-point"><strong>Effective Planning & Scheduling</strong>Daily/weekly plans, to-do lists, digital calendars create discipline.</div>
+            <div class="key-point"><strong>Avoiding Procrastination</strong>Break tasks into smaller chunks. Minimize social media and noise.</div>
+            <div class="key-point"><strong>Time Allocation & Self-Discipline</strong>Fixed time per task. No multitasking — focus on one thing at a time.</div>
+            <div class="key-point"><strong>Review & Evaluate</strong>Reflect weekly. What worked? What wasted time? Refine constantly.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ UNIT 5 ══════════════ -->
+  <section class="unit-section" id="unit-5" data-unit="5">
+    <div class="unit-header">
+      <div class="unit-badge">U5</div>
+      <div class="unit-header-text">
+        <h2>Enterprise Types &amp; Capital Structure</h2>
+        <p>MSME classification, ownership structures, and how companies raise and structure their financing.</p>
+      </div>
+    </div>
+
+    <!-- MSME CLASSIFICATION -->
+    <div class="topic-card open" id="t5-msme">
+      <div class="topic-header" onclick="toggleTopic('t5-msme')">
+        <div class="topic-header-left">
+          <div class="topic-icon">📏</div>
+          <h3>Small, Medium &amp; Large Scale Enterprises</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <table class="compare-table">
+          <tr><th>Category</th><th>Investment</th><th>Turnover</th><th>Characteristics</th><th>Examples</th></tr>
+          <tr>
+            <td><strong>Small Scale</strong></td>
+            <td>Up to ₹10 Cr</td>
+            <td>Up to ₹50 Cr</td>
+            <td>Labour-intensive, simple tech, local resources, regional focus</td>
+            <td>Handicrafts, food processing, textiles, repair shops</td>
+          </tr>
+          <tr>
+            <td><strong>Medium Scale</strong></td>
+            <td>Up to ₹50 Cr</td>
+            <td>Up to ₹250 Cr</td>
+            <td>Better capital, advanced tech, links large corps to small suppliers</td>
+            <td>Engineering goods, chemicals, auto components</td>
+          </tr>
+          <tr>
+            <td><strong>Large Scale</strong></td>
+            <td>Above ₹50 Cr</td>
+            <td>Above ₹250 Cr</td>
+            <td>National/global operations, R&D, economies of scale, corporations</td>
+            <td>Tata Steel, Reliance, Infosys, ONGC</td>
+          </tr>
+        </table>
+        <div class="concept-block" style="margin-top:20px;">
+          <h4>Role of Small Enterprises in Economic Development</h4>
+          <div class="key-points">
+            <div class="key-point"><strong>Employment Generation</strong>Labour-intensive; creates jobs in rural/semi-urban areas where options are scarce.</div>
+            <div class="key-point"><strong>Regional Balance</strong>Can set up in backward areas, reducing urban migration and disparity.</div>
+            <div class="key-point"><strong>Industrial Output</strong>Collectively produce a huge share of total output across diverse sectors.</div>
+            <div class="key-point"><strong>Entrepreneurship</strong>Low entry barrier = breeding ground for future large enterprises.</div>
+            <div class="key-point"><strong>Export Earnings</strong>Handicrafts, textiles, leather — significant forex earners.</div>
+            <div class="key-point"><strong>Local Resource Use</strong>Use local raw materials, skills, and tech — reduce import dependency.</div>
+          </div>
+        </div>
+        <div class="example-box">
+          <p><strong>Tiruppur Knitwear Cluster, Tamil Nadu:</strong> 6,000+ small enterprises, mostly employing 10-50 workers each, collectively export ₹20,000+ Cr of knitwear annually. No single enterprise could do this — but collectively they're a global force.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- OWNERSHIP STRUCTURES -->
+    <div class="topic-card" id="t5-ownership">
+      <div class="topic-header" onclick="toggleTopic('t5-ownership')">
+        <div class="topic-header-left">
+          <div class="topic-icon">⚖️</div>
+          <h3>Ownership Structures Compared</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <table class="compare-table">
+          <tr><th>Structure</th><th>Governing Law</th><th>Liability</th><th>Continuity</th><th>Best For</th></tr>
+          <tr><td><strong>Proprietorship</strong></td><td>—</td><td>Unlimited</td><td>Ends with owner</td><td>Small retailers, consultants, freelancers</td></tr>
+          <tr><td><strong>Partnership</strong></td><td>Indian Partnership Act, 1932</td><td>Unlimited</td><td>Affected by partner changes</td><td>CA firms, law firms, trading</td></tr>
+          <tr><td><strong>Limited Company</strong></td><td>Companies Act, 2013</td><td>Limited</td><td>Perpetual succession</td><td>Large capital needs, IPO plans</td></tr>
+          <tr><td><strong>Co-operative</strong></td><td>Co-operative Societies Act, 1912</td><td>Limited</td><td>Member-driven</td><td>Agriculture, credit, housing</td></tr>
+        </table>
+        <div class="example-box">
+          <p><strong>Amul — Co-operative:</strong> Amul is a co-operative of 3.6 million milk farmers. One member, one vote. No single farmer dominates — yet collectively they run a ₹72,000 Cr enterprise. The model prevents exploitation and ensures equitable profit sharing.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPITAL STRUCTURE -->
+    <div class="topic-card" id="t5-capital">
+      <div class="topic-header" onclick="toggleTopic('t5-capital')">
+        <div class="topic-header-left">
+          <div class="topic-icon">💰</div>
+          <h3>Capital Structure &amp; Sources of Finance</h3>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <strong>Capital Structure</strong> = the mix of equity, preference shares, retained earnings, and debt a firm uses to finance itself. <strong>Goal:</strong> minimize the weighted average cost of capital (WACC) while maximizing firm value.
+        </div>
+        <div class="concept-block" style="margin-top:20px;">
+          <h4>Components of Capital Structure</h4>
+          <div class="key-points">
+            <div class="key-point"><strong>Equity Share Capital</strong>Owners' money. Highest risk, but entitled to residual profits and voting rights. No fixed repayment.</div>
+            <div class="key-point"><strong>Preference Share Capital</strong>Fixed returns, priority over equity, but typically no voting rights. Hybrid nature.</div>
+            <div class="key-point"><strong>Debt (Debentures/Loans)</strong>Borrowed funds. Fixed interest obligation. Tax-deductible but increases financial risk.</div>
+            <div class="key-point"><strong>Retained Earnings</strong>Reinvested profits. No flotation cost. No dilution of control. But limited in size.</div>
+          </div>
+        </div>
+        <div class="concept-block" style="margin-top:20px;">
+          <h4>Sources of Finance — By Time Horizon</h4>
+          <table class="compare-table">
+            <tr><th>Horizon</th><th>Sources</th><th>Used For</th></tr>
+            <tr><td><strong>Short-Term</strong></td><td>Trade credit, bank overdraft, commercial paper</td><td>Working capital, daily operations</td></tr>
+            <tr><td><strong>Medium-Term</strong></td><td>Lease financing, hire purchase, term loans</td><td>Equipment, assets with moderate life</td></tr>
+            <tr><td><strong>Long-Term</strong></td><td>Equity, debentures, institutional loans (SIDBI, NABARD)</td><td>Fixed assets, expansion, major projects</td></tr>
+          </table>
+        </div>
+        <div class="concept-block" style="margin-top:20px;">
+          <h4>Modern Sources (Especially for Startups)</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+            <span class="tag tag-orange">Venture Capital (Sequoia, Accel)</span>
+            <span class="tag tag-blue">Angel Investors (early stage)</span>
+            <span class="tag tag-green">Crowdfunding (Ketto, Seedrs)</span>
+            <span class="tag tag-pink">Private Equity (later stage)</span>
+            <span class="tag tag-purple">Government Grants (Startup India)</span>
+          </div>
+        </div>
+        <div class="example-box">
+          <p><strong>Flipkart's Capital Journey:</strong> Started with <strong>angel funding</strong> (₹40L from Sachin Bansal's own savings). Then raised <strong>VC rounds</strong> from Accel, Tiger Global. Later attracted <strong>private equity</strong> from SoftBank. Finally, Walmart acquired 77% for $16B — full capital structure evolution from zero to exit.</p>
+        </div>
+        <div class="concept-block" style="margin-top:20px;">
+          <h4>Debt vs. Equity — The Core Trade-off</h4>
+          <table class="compare-table">
+            <tr><th>More Debt →</th><th>More Equity →</th></tr>
+            <tr><td>Lower WACC (tax shield on interest)</td><td>Higher financial stability</td></tr>
+            <tr><td>Higher risk of financial distress</td><td>Ownership dilution</td></tr>
+            <tr><td>Fixed obligations (interest must be paid)</td><td>No fixed repayment burden</td></tr>
+            <tr><td>Good when earnings are stable</td><td>Better for high-risk startups</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  let currentUnit = null;
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  function showUnit(num, navEl) {
+    // Hide home
+    document.getElementById('home').style.display = 'none';
+
+    // Hide all sections
+    document.querySelectorAll('.unit-section').forEach(s => s.classList.remove('visible'));
+
+    // Show target
+    const target = document.getElementById('unit-' + num);
+    if (target) target.classList.add('visible');
+
+    // Update nav
+    document.querySelectorAll('.unit-nav-item').forEach(el => el.classList.remove('active'));
+    const activeNav = navEl || document.querySelector('.unit-nav-item[data-unit="' + num + '"]');
+    if (activeNav) activeNav.classList.add('active');
+
+    currentUnit = num;
+
+    // Close sidebar on mobile
+    if (window.innerWidth <= 768) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleTopic(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // Unit card clicks from home
+  document.querySelectorAll('.unit-cards .unit-card').forEach(card => {
+    card.addEventListener('click', () => {
+      showUnit(parseInt(card.dataset.unit));
+    });
+  });
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' && currentUnit && currentUnit < 5) showUnit(currentUnit + 1);
+    if (e.key === 'ArrowLeft' && currentUnit && currentUnit > 1) showUnit(currentUnit - 1);
+    if (e.key === 'Escape') {
+      document.getElementById('home').style.display = '';
+      document.querySelectorAll('.unit-section').forEach(s => s.classList.remove('visible'));
+      document.querySelectorAll('.unit-nav-item').forEach(el => el.classList.remove('active'));
+      currentUnit = null;
+      window.scrollTo({ top: 0 });
+    }
+  });
+
+  // Subtle bg glow parallax
+  document.addEventListener('mousemove', e => {
+    const g1 = document.querySelector('.bg-glow-1');
+    const g2 = document.querySelector('.bg-glow-2');
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    g1.style.transform = `translate(${x * 40}px, ${y * 40}px)`;
+    g2.style.transform = `translate(${-x * 40}px, ${-y * 40}px)`;
+  });
+</script>
 </body>
 </html>
